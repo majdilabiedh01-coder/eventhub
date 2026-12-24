@@ -1,0 +1,16 @@
+<article class="carte" [class.terminee]="estPasse()">
+  <div class="ligne-haut">
+    <span class="categorie">{{ evenement().categorie }}</span>
+    @if (estPasse()) { <span class="termine-label">Terminé</span> }
+  </div>
+  <h2>{{ evenement().titre }}</h2>
+  <p class="club">{{ evenement().club }}</p>
+  <p>{{ evenement().date | date:'dd/MM/yyyy HH:mm' }}</p>
+  <p>{{ evenement().lieu }}</p>
+  <p>{{ evenement().capacite - evenement().placesReservees | etatPlaces }}</p>
+  <p>{{ evenement().gratuit ? 'Gratuit' : 'Payant' }}</p>
+  <div class="actions">
+    <a [routerLink]="['/evenements', evenement().id]">Voir le détail</a>
+    <button type="button" (click)="favori.emit(evenement().id)">Ajouter aux favoris</button>
+  </div>
+</article>

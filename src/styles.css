@@ -1,0 +1,83 @@
+/* You can add global styles to this file, and also import other style files */
+:root {
+  --fond: #f4f6f8;
+  --surface: #ffffff;
+  --texte: #202631;
+  --secondaire: #687385;
+  --bordure: #e1e6ec;
+  --accent: #315f83;
+}
+:root[data-theme="dark"] {
+  --fond: #15191f;
+  --surface: #202630;
+  --texte: #f1f4f7;
+  --secondaire: #aab4c2;
+  --bordure: #343e4b;
+  --accent: #83b9df;
+}
+body {
+  margin: 0;
+  background: var(--fond);
+  color: var(--texte);
+  font-family: Arial, sans-serif;
+}
+.card, header, footer {
+  background: var(--surface);
+  color: var(--texte);
+  border: 1px solid var(--bordure);
+}
+
+.contenu {
+  width: min(1100px, calc(100% - 32px));
+  margin: 32px auto;
+  min-height: 65vh;
+}
+
+.carte, .formulaire, .detail, .ligne-reservation {
+  background: var(--surface);
+  border: 1px solid var(--bordure);
+  border-radius: 14px;
+  padding: 20px;
+  box-shadow: 0 5px 18px rgba(20, 30, 45, .05);
+}
+
+.bouton, button {
+  border: 0;
+  border-radius: 9px;
+  padding: 10px 16px;
+  background: var(--accent);
+  color: white;
+  cursor: pointer;
+}
+
+input, select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 11px;
+  border: 1px solid var(--bordure);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--texte);
+}
+
+.grille {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 18px;
+}
+
+.terminee {
+  opacity: .55;
+}
+
+@media (max-width: 650px) {
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .contenu {
+    width: min(100% - 22px, 1100px);
+  }
+}

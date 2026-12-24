@@ -1,0 +1,26 @@
+@if (evenement; as e) {
+  <section class="detail">
+    <a routerLink="/evenements">‹ Retour aux événements</a>
+    <span class="categorie">{{ e.categorie }}</span>
+    <h1>{{ e.titre }}</h1>
+    <p>{{ e.description }}</p>
+    <p><b>Club :</b> {{ e.club }}</p>
+<p><b>Date :</b> {{ e.date | date:'dd/MM/yyyy HH:mm' }}</p>
+    <p><b>Lieu :</b> {{ e.lieu }}</p>
+    <p>{{ e.gratuit ? 'Gratuit' : 'Payant' }}</p>
+    <p>{{ e.capacite - e.placesReservees | etatPlaces }}</p>
+    <div class="progression">
+      <div [style.width.%]="e.placesReservees / e.capacite * 100"></div>
+    </div>
+    @if (dejaInscrit) {
+      <p>Vous êtes déjà inscrit.</p>
+    } @else if (e.placesReservees >= e.capacite || e.date.getTime() < Date.now()) {
+      <p>Les réservations ne sont plus disponibles.</p>
+    } @else {
+      <a class="bouton" [routerLink]="['/evenements', e.id, 'reserver']">Réserver</a>
+    }
+  </section>
+} @else {
+  <h1>Événement introuvable</h1>
+  <a routerLink="/evenements">Retour à la liste</a>
+}

@@ -1,0 +1,38 @@
+@if (evenement; as e) {
+  <section class="formulaire">
+    <h1>Réserver : {{ e.titre }}</h1>
+    <p>{{ restantes }} place(s) disponible(s)</p>
+    @if (confirmation) {
+      <p class="succes">Votre réservation est confirmée.</p>
+      <a routerLink="/mes-reservations">Voir mes réservations</a>
+    } @else {
+      <form [formGroup]="formulaire" (ngSubmit)="reserver()">
+        <label>Nom complet</label>
+        <input formControlName="nom">
+        @if (formulaire.controls.nom.touched && formulaire.controls.nom.invalid) {
+          <small>Entrez au moins un prénom et un nom.</small>
+        }
+        <label>Téléphone (8 chiffres)</label>
+        <input formControlName="telephone">
+        @if (formulaire.controls.telephone.touched && formulaire.controls.telephone.invalid) {
+          <small>Le téléphone doit contenir 8 chiffres.</small>
+        }
+        <label>Nombre de places</label>
+        <input type="number" min="1" max="4" formControlName="nbPlaces">
+        @if (formulaire.controls.nbPlaces.touched && formulaire.controls.nbPlaces.invalid) {
+          <small>Choisissez entre 1 et 4 places, sans dépasser les places restantes.</small>
+        }
+        <label class="case">
+          <input type="checkbox" formControlName="reglement">
+          J'accepte le règlement du club.
+        </label>
+        @if (formulaire.controls.reglement.touched && formulaire.controls.reglement.invalid) {
+          <small>Vous devez accepter le règlement.</small>
+        }
+        <button type="submit">Confirmer la réservation</button>
+      </form>
+    }
+  </section>
+} @else {
+  <h1>Événement introuvable</h1>
+}

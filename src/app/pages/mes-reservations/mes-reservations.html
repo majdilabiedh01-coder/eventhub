@@ -1,0 +1,15 @@
+<section class="page">
+  <h1>Mes réservations</h1>
+  @for (r of liste(); track r.id) {
+    <article class="ligne-reservation">
+      <div>
+        <h2>{{ titreEvenement(r.evenementId) }}</h2>
+        <p>{{ r.nbPlaces }} place(s)</p>
+        <p>Réservé le {{ r.dateReservation | date:'dd/MM/yyyy à HH:mm' }}</p>
+      </div>
+      <button type="button" (click)="annuler(r.id)">Annuler</button>
+    </article>
+  } @empty {
+    <p>Vous n'avez pas encore de réservation.</p>
+  }
+</section>

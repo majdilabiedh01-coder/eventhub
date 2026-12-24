@@ -1,0 +1,74 @@
+<section class="formulaire">
+
+  <h1>Créer un événement</h1>
+
+  <p>Remplissez les informations du nouvel événement.</p>
+
+  <form [formGroup]="form" (ngSubmit)="publier()">
+
+    <label>Titre *</label>
+    <input type="text" formControlName="titre"
+           placeholder="Titre de l'événement">
+
+    @if (form.get('titre')?.touched && form.get('titre')?.invalid) {
+      <small>Le titre doit contenir entre 5 et 60 caractères.</small>
+    }
+
+    <label>Description *</label>
+    <textarea formControlName="description"
+              placeholder="Description de l'événement"></textarea>
+
+    @if (form.get('description')?.touched &&
+         form.get('description')?.invalid) {
+      <small>La description doit contenir au moins 20 caractères.</small>
+    }
+
+    <label>Catégorie</label>
+    <select formControlName="categorie">
+      <option value="atelier">Atelier</option>
+      <option value="conference">Conférence</option>
+      <option value="competition">Compétition</option>
+      <option value="sortie">Sortie</option>
+    </select>
+
+    <label>Club</label>
+    <input type="text" formControlName="club"
+           placeholder="Nom du club">
+
+    <label>Lieu</label>
+    <input type="text" formControlName="lieu"
+           placeholder="Lieu de l'événement">
+
+    <label>Date et heure *</label>
+    <input type="datetime-local" formControlName="date">
+
+    @if (form.get('date')?.touched &&
+         form.get('date')?.hasError('required')) {
+      <small>La date est obligatoire.</small>
+    }
+
+    @if (form.get('date')?.touched &&
+         form.get('date')?.hasError('dateFuture')) {
+      <small>La date doit être dans le futur.</small>
+    }
+
+    <label>Capacité *</label>
+    <input type="number" formControlName="capacite" min="5">
+
+    @if (form.get('capacite')?.touched &&
+         form.get('capacite')?.invalid) {
+      <small>La capacité doit être un entier supérieur ou égal à 5.</small>
+    }
+
+    <label class="checkbox">
+      <input type="checkbox" formControlName="gratuit">
+      Événement gratuit
+    </label>
+
+    <button type="submit" [disabled]="form.invalid">
+      Publier
+    </button>
+
+  </form>
+
+</section>
